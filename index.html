@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник Сна и Привычек</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Мой Дневник</h1>
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая панель - Сон -->
+            <div class="sleep-tracker">
+                <h2>Отслеживание Сна</h2>
+                <div class="sleep-input">
+                    <h3>Добавить запись о сне</h3>
+                    <div class="input-group">
+                        <label>Дата:</label>
+                        <input type="date" id="sleep-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Время засыпания:</label>
+                        <input type="time" id="sleep-time" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Время пробуждения:</label>
+                        <input type="time" id="wake-time" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Качество сна:</label>
+                        <select id="sleep-quality">
+                            <option value="5">Отлично</option>
+                            <option value="4">Хорошо</option>
+                            <option value="3">Нормально</option>
+                            <option value="2">Плохо</option>
+                            <option value="1">Ужасно</option>
+                        </select>
+                    </div>
+                    <button onclick="addSleepRecord()">Добавить</button>
+                </div>
+
+                <div class="sleep-chart">
+                    <h3>График сна за последние 7 дней</h3>
+                    <canvas id="sleepChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="sleep-stats">
+                    <h3>Статистика сна</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Средний сон:</span>
+                            <span id="avg-sleep">0 ч</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Лучший сон:</span>
+                            <span id="best-sleep">0 ч</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая панель - Привычки -->
+            <div class="habits-panel">
+                <h2>Календарь Привычек</h2>
+                
+                <div class="habit-input">
+                    <h3>Добавить новую привычку</h3>
+                    <input type="text" id="habit-name" placeholder="Название привычки">
+                    <button onclick="addHabit()">Добавить привычку</button>
+                </div>
+
+                <div class="habits-list" id="habits-list">
+                    <!-- Привычки будут добавляться динамически -->
+                </div>
+
+                <div class="monthly-results">
+                    <h3>Результаты за месяц</h3>
+                    <button onclick="showMonthlyResults()">Показать статистику</button>
+                    <div id="monthly-stats" style="display: none;">
+                        <canvas id="monthlyChart" width="300" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для месячной статистики -->
+    <div id="monthly-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Статистика за месяц</h2>
+            <div id="monthly-details"></div>
+            <canvas id="detailedMonthlyChart" width="600" height="400"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
